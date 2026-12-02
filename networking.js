@@ -1,8 +1,5 @@
-// base url is https://api.tcgdex.net/v2/en/
+const BASE_URL = 'https://api.tcgdex.net/v2/en'
 
-const BASE_URL = 'https://api.tcgdex.net/v2/en/'
-
-// call all sets
 export const callSetsAPI = async () => {
   var apiUrl = `${BASE_URL}/sets`;
 
@@ -38,18 +35,18 @@ export const getCard = async (cardId) => {
   }
 };
 
-// tcgdex card urls need quality ending
 // low -> binder grid
-// high -> detailed look
+// high -> detailed look ( I left this out because it's more work lol )
 export const cardImage = (image, quality) => {
-    if (image=null) {
+    if (image==null) {
         return null;
     }
     return image + '/' + quality + '.png';
 };
 // set logo for recognition if you're illiterate/lazy lol
+// some logos don't appear idk why
 export const setLogo = (logo) => {
-    if (logo=null) {
+    if (logo==null) {
         return null;
     }
     return logo+'.png'
